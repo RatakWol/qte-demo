@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROLOGUE：領主、侯爵與魔法公主</title>
+<style>
+  :root{--bg1:#1b1430;--bg2:#0c0a18;--gold:#d8b46a;--paper:#f6efe2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(ellipse at 50% 30%,var(--bg1),var(--bg2) 70%);color:#eadfc8;
+    font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 12%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 60%,#ffe9b0aa 50%,transparent 51%),radial-gradient(1px 1px at 30% 80%,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 55% 45%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 65%,#ffe9b088 50%,transparent 51%)}
+  .wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+  header{text-align:center;letter-spacing:.08em}
+  header .t{font-size:13px;color:var(--gold)}
+  header .s{font-size:11px;opacity:.6;margin-top:2px}
+  .stage{position:relative;perspective:2600px}
+  /* spread mode */
+  .book{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+  .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.45,.05,.2,1);cursor:pointer}
+  .leaf.flipped{transform:rotateY(-180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+  .face.back{transform:rotateY(180deg)}
+  .face img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .face.front{box-shadow:inset 14px 0 18px -12px #0006}
+  .face.back{box-shadow:inset -14px 0 18px -12px #0006}
+  .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,#0000 85%,#0001)}
+  .book .shadow{position:absolute;inset:6px -6px -10px 6px;background:#000;filter:blur(18px);opacity:.55;z-index:-1;transition:all .7s}
+  /* single mode */
+  .single{position:relative}
+  .single .pg{position:absolute;inset:0;backface-visibility:hidden;transform-origin:left center;box-shadow:0 14px 40px #000a;background:var(--paper);overflow:hidden}
+  .single .pg img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .single .pg.out-next{animation:outNext .55s ease-in forwards}
+  .single .pg.in-next{animation:inNext .55s ease-out}
+  .single .pg.out-prev{animation:outPrev .45s ease-in forwards}
+  .single .pg.in-prev{animation:inPrev .55s ease-out}
+  @keyframes outNext{to{transform:rotateY(-95deg);filter:brightness(.6)}}
+  @keyframes inNext{from{transform:translateX(6%) scale(.97);filter:brightness(.7)}to{transform:none;filter:none}}
+  @keyframes outPrev{to{transform:translateX(6%) scale(.97);opacity:0}}
+  @keyframes inPrev{from{transform:rotateY(-95deg);filter:brightness(.6)}to{transform:none;filter:none}}
+  .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:#8b7553;background:var(--paper) repeating-linear-gradient(0deg,#0000 0 27px,#d9ccb522 27px 28px);text-align:center;padding:20px}
+  .ph b{font-size:15px;letter-spacing:.1em;color:#6b4f2a}
+  .ph span{font-size:11px;opacity:.8}
+  .ph.blank{background:var(--paper)}
+  .ph.dark{background:#7a1d22;color:#f1d9a0}
+  .ph.dark b{color:#f6e3b4}
+  nav{display:flex;align-items:center;gap:18px;font-size:13px}
+  nav button{background:none;border:1px solid #d8b46a66;color:var(--gold);width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer}
+  nav button:disabled{opacity:.25;cursor:default}
+  #pn{min-width:110px;text-align:center;letter-spacing:.05em}
+  .hint{font-size:10px;opacity:.45}
+
+  /* 隨書明信片 */
+  .stage{z-index:0}
+  .book,.single{z-index:2}
+  .pc-tab{position:absolute;z-index:1;background:#fff center/cover no-repeat;border:4px solid #fff;
+    box-shadow:0 6px 14px #0008;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .35s,transform .25s}
+  .pc-tab.on{opacity:1;pointer-events:auto}
+  .pc-tab:hover{transform:translateY(-6px) rotate(var(--r))}
+  .pc-tab::after{content:"隨書明信片 ▸";position:absolute;left:6px;top:5px;white-space:nowrap;font-size:10px;letter-spacing:.12em;
+    background:#7a1d22e6;color:#f6e3b4;padding:2px 6px;border-radius:2px}
+  .pcm{position:fixed;inset:0;z-index:100;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .pcm.on{display:flex}
+  .pc{position:relative;perspective:1800px;cursor:pointer;animation:pcIn .5s cubic-bezier(.2,.8,.3,1)}
+  @keyframes pcIn{from{transform:translateY(40%) rotate(-6deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .pc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+  .pc.flip .pc-in{transform:rotateY(180deg)}
+  .pc-f,.pc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden;
+    box-shadow:0 20px 50px #000c}
+  .pc-f{background:#fff;padding:3.2%}
+  .pc-f img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc-b{transform:rotateY(180deg);background:#fbf6ea repeating-linear-gradient(0deg,#0000 0 3px,#00000004 3px 4px);color:#2f3560;
+    display:grid;grid-template-columns:57% 43%;grid-template-rows:auto 1fr auto;padding:4.5% 5%}
+  .pc-b .hd{grid-column:1/3;text-align:center;font-family:"Noto Serif TC",serif;letter-spacing:.5em;font-size:.8em;color:#8b7553;margin-bottom:.6em}
+  .pc-b .msg{font-family:"LXGW WenKai TC",cursive;font-size:1.02em;line-height:1.85;padding-right:6%;border-right:1px dashed #b9a98c;white-space:pre-line}
+  .pc-b .msg .sig{display:block;text-align:right;margin-top:.4em}
+  .pc-b .side{position:relative;padding-left:8%}
+  .pc-b .stamp{position:absolute;right:0;top:0;width:36%;aspect-ratio:4/5;padding:5px;
+    background:radial-gradient(circle,#fbf6ea 2.2px,#7a1d22 2.8px) -5px -5px/10px 10px}
+  .pc-b .stamp>div{width:100%;height:100%;background:#7a1d22;outline:1px solid #f6e3b466;outline-offset:-5px;color:#f6e3b4;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-size:.55em;letter-spacing:.08em;text-align:center;line-height:1.4}
+  .pc-b .stamp b{font-size:2.4em;line-height:1;margin-bottom:.15em}
+  .pc-b .pm{position:absolute;right:20%;top:20%;width:40%;aspect-ratio:1;border:2px solid #2f356099;border-radius:50%;transform:rotate(-14deg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-size:.5em;color:#2f3560aa;letter-spacing:.06em;line-height:1.5}
+  .pc-b .pm i{font-style:normal;font-size:1.5em;border-top:1px solid #2f356077;border-bottom:1px solid #2f356077;padding:0 .4em}
+  .pc-b .addr{position:absolute;left:8%;right:0;bottom:6%;font-family:"LXGW WenKai TC",cursive;font-size:.95em}
+  .pc-b .addr div{border-bottom:1px solid #b9a98c;height:2.1em;line-height:2.6em}
+  .pc-b .ft{grid-column:1/3;text-align:center;font-family:"Noto Serif TC",serif;font-size:.5em;letter-spacing:.2em;color:#8b7553;margin-top:.8em}
+  .pc-b.imgb{display:block;background:#fff;padding:3.2%}
+  .pc-b.imgb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc-b.port{grid-template-columns:1fr;grid-template-rows:auto 1fr 27% auto;padding:6% 7% 5%}
+  .pc-b.port .hd{grid-column:1}
+  .pc-b.port .msg{border-right:none;border-bottom:1px dashed #b9a98c;padding:0 0 .6em;font-size:.98em;line-height:1.72;overflow:hidden}
+  .pc-b.port .side{padding-left:0}
+  .pc-b.port .stamp{width:22%;top:12%}
+  .pc-b.port .pm{width:25%;right:16%;top:26%}
+  .pc-b.port .addr{left:0;right:36%;bottom:8%}
+  .pc-b.port .ft{grid-column:1}
+  .pc-hint{font-size:11px;opacity:.55;letter-spacing:.1em}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/lxgwwenkaitc-regular.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="t">PROLOGUE：領主、侯爵與魔法公主</div>
+    <div class="s">成步堂美貫 2034 單獨公演・開場特別篇紀念冊（薄本）</div>
+  </header>
+  <div class="stage" id="stage"></div>
+  <nav>
+    <button id="prev" aria-label="上一頁">‹</button>
+    <div id="pn"></div>
+    <button id="next" aria-label="下一頁">›</button>
+  </nav>
+  <div class="hint">點書頁或左右滑動翻頁</div>
+</div>
+<div class="pcm" id="pcm">
+  <div class="pc" id="pc"><div class="pc-in" id="pcin"></div></div>
+  <div class="pc-hint">點明信片翻面・點外面收回書裡</div>
+</div>
+<template id="pcText">
+      <div class="hd">POST CARD</div>
+      <div class="msg">差點被沒收的極秘底片♡
+這張是我拍的。爸爸們跳著跳著，
+就忘記我在旁邊了。
+
+跟爸爸們談判了三天，
+條件是：不能放進內頁，
+只能印成明信片夾在書裡。
+
+爸比說「只印這一次」，
+爸爸說「多印幾張給我」。<span class="sig">——美貫</span></div>
+      <div class="side">
+        <div class="stamp"><div><b>✦</b>STARLIGHT<br>2034</div></div>
+        <div class="pm">STARLIGHT<i>2034.08</i>GRAMARYE</div>
+        <div class="addr"><div>致：翻開這本書的你</div><div></div><div></div></div>
+      </div>
+      <div class="ft">PROLOGUE 隨書附贈明信片｜非賣品</div>
+</template>
+<script>
+// 頁面清單：之後書頁生好就照順序加進來
+const PAGES=[
+  {src:'img/p00_cover.jpg',label:'封面'},
+  {blank:true,label:'封面內頁'},
+  {src:'img/p01.jpg',label:'P.01'},
+  {src:'img/p02.jpg',label:'P.02'},
+  {src:'img/p03.jpg',label:'P.03'},
+  {src:'img/p04.jpg',label:'P.04'},
+  {src:'img/p05.jpg',label:'P.05'},
+  {src:'img/p06.jpg',label:'P.06'},
+  {src:'img/p07.jpg',label:'P.07'},
+  {src:'img/p08.jpg',label:'P.08'},
+  {src:'img/p09.jpg',label:'P.09'},
+  {src:'img/p10.jpg',label:'P.10'},
+  {src:'img/p11.jpg',label:'P.11'},
+  {src:'img/p12.jpg',label:'P.12'},
+  {src:'img/p13.jpg',label:'P.13'},
+  {src:'img/p14.jpg',label:'P.14'},
+  {src:'img/p15.jpg',label:'P.15'},
+  {src:'img/p16.jpg',label:'P.16'},
+  {src:'img/p17.jpg',label:'P.17'},
+  {src:'img/p18.jpg',label:'P.18'},
+  {src:'img/p19.jpg',label:'P.19'},
+  {src:'img/p20.jpg',label:'P.20'},
+  {src:'img/p21.jpg',label:'P.21'},
+  {src:'img/p22.jpg',label:'P.22'},
+  {src:'img/p23.jpg',label:'P.23',inserts:[{front:'img/pc23a_front.jpg',ratio:3/4,back:'text'},{front:'img/pc23b_front.jpg',ratio:4/3,back:'img/pc23b_back.jpg'}]},
+  {ph:'PROLOGUE',sub:'封底',dark:true,label:'封底'}
+];
+const SP=PAGES.filter(p=>!p.blank);
+const stage=document.getElementById('stage'),pn=document.getElementById('pn'),
+      bPrev=document.getElementById('prev'),bNext=document.getElementById('next');
+let mode='',cur=0,leaves=[],book,busy=false;
+
+function pageEl(p){
+  if(p&&p.src){const i=document.createElement('img');i.src=p.src;i.alt=p.label||'';i.draggable=false;return i}
+  const d=document.createElement('div');d.className='ph'+(p&&p.dark?' dark':'')+(p&&p.blank?' blank':'');
+  d.innerHTML='<b>'+((p&&p.ph)||'')+'</b><span>'+((p&&p.sub)||'')+'</span>';return d;
+}
+function size(){
+  const W=innerWidth-32,H=innerHeight-150,r=3/4;
+  const spread=innerWidth>innerHeight*1.05&&innerWidth>700;
+  let ph=H,pw=ph*r;
+  const maxW=spread?W/2:W; if(pw>maxW){pw=maxW;ph=pw/r}
+  return{spread,pw:Math.floor(pw),ph:Math.floor(ph)};
+}
+function build(){
+  const s=size();const m=s.spread?'spread':'single';
+  stage.innerHTML='';
+  if(m==='spread'){
+    stage.style.width=s.pw*2+'px';stage.style.height=s.ph+'px';
+    book=document.createElement('div');book.className='book';book.style.width=s.pw*2+'px';book.style.height=s.ph+'px';
+    const sh=document.createElement('div');sh.className='shadow';book.appendChild(sh);
+    leaves=[];
+    const n=Math.ceil(PAGES.length/2);
+    for(let i=0;i<n;i++){
+      const lf=document.createElement('div');lf.className='leaf';
+      const f=document.createElement('div');f.className='face front';f.appendChild(pageEl(PAGES[2*i]));
+      const b=document.createElement('div');b.className='face back';b.appendChild(pageEl(PAGES[2*i+1]));
+      lf.append(f,b);lf.addEventListener('click',e=>{e.stopPropagation();lf.classList.contains('flipped')?go(-1):go(1)});
+      book.appendChild(lf);leaves.push(lf);
+    }
+    stage.appendChild(book);
+    if(mode==='single') cur=Math.min(leaves.length,Math.ceil(cur/2)); // 轉換大概位置
+    mode=m;renderSpread(true);
+  }else{
+    stage.style.width=s.pw+'px';stage.style.height=s.ph+'px';
+    book=document.createElement('div');book.className='single';book.style.width=s.pw+'px';book.style.height=s.ph+'px';
+    stage.appendChild(book);
+    if(mode==='spread') cur=Math.min(SP.length-1,cur);
+    mode=m;renderSingle();
+  }
+}
+// spread：cur = 已翻過的頁數(0..leaves)
+function renderSpread(){
+  const n=leaves.length;
+  leaves.forEach((lf,i)=>{
+    const fl=i<cur;lf.classList.toggle('flipped',fl);
+    lf.style.zIndex=fl?i+1:n-i;
+  });
+  const sh=size();
+  let tx=0; if(cur===0) tx=-sh.pw/2; else if(cur===n) tx=sh.pw/2;
+  book.style.transform='translateX('+tx+'px)';
+  const sd=book.querySelector('.shadow');
+  sd.style.left=(cur===0?sh.pw:0)+6+'px';sd.style.right=(cur===n?sh.pw:0)-6+'px';
+  pn.textContent=cur===0?'封面':cur===n?'封底':[PAGES[2*cur-1],PAGES[2*cur]].filter(p=>p&&!p.blank).map(p=>p.label).join('｜');
+  bPrev.disabled=cur===0;bNext.disabled=cur===n;
+  updateTab();
+}
+function renderSingle(dir){
+  const old=book.querySelector('.pg');
+  const el=document.createElement('div');el.className='pg';el.appendChild(pageEl(SP[cur]));
+  el.addEventListener('click',e=>{const r=el.getBoundingClientRect();(e.clientX-r.left)<r.width*0.35?go(-1):go(1)});
+  if(old&&dir){
+    if(dir>0){el.classList.add('in-next');book.insertBefore(el,old);old.style.zIndex=2;old.classList.add('out-next')}
+    else{el.classList.add('in-prev');el.style.zIndex=2;book.appendChild(el);old.classList.add('out-prev')}
+    setTimeout(()=>{old.remove();el.className='pg';el.style.zIndex=''},560);
+  }else{book.innerHTML='';book.appendChild(el)}
+  const L=SP.length;
+  pn.textContent=SP[cur].label||'';
+  bPrev.disabled=cur===0;bNext.disabled=cur===L-1;
+  updateTab();
+}
+function go(d){
+  if(busy)return;
+  if(mode==='spread'){const n=leaves.length;const c=cur+d;if(c<0||c>n)return;cur=c;renderSpread();busy=true;setTimeout(()=>busy=false,500)}
+  else{const c=cur+d;if(c<0||c>SP.length-1)return;cur=c;renderSingle(d);busy=true;setTimeout(()=>busy=false,560)}
+}
+
+// 隨書明信片（一頁可夾多張）
+const pcm=document.getElementById('pcm'),pc=document.getElementById('pc'),pcin=document.getElementById('pcin');
+let tabs=[],curCard=null;
+function clearTabs(){tabs.forEach(t=>t.remove());tabs=[]}
+function updateTab(){
+  clearTabs();
+  const s=size();let side=null,p=null;
+  if(mode==='spread'){const n=leaves.length;
+    const L=cur>0?PAGES[2*cur-1]:null,R=cur<n?PAGES[2*cur]:null;
+    if(R&&R.inserts){side='R';p=R}else if(L&&L.inserts){side='L';p=L}
+  }else{if(SP[cur]&&SP[cur].inserts){side='S';p=SP[cur]}}
+  if(!p)return;
+  const base=side==='R'?s.pw:0,k=mode==='spread'?1:0.85;
+  const slots=[{x:0.10,r:-6},{x:0.50,r:5},{x:0.30,r:-2}];
+  p.inserts.forEach((c,i)=>{
+    const t=document.createElement('div');t.className='pc-tab';
+    const h=s.pw*0.32*k, w=h*c.ratio;
+    t.style.width=w+'px';t.style.height=h+'px';t.style.backgroundImage='url('+c.front+')';
+    t.style.top=(-Math.min(h*0.3,46))+'px';
+    t.style.left=(base+s.pw*slots[i%3].x)+'px';
+    const r=slots[i%3].r+'deg';t.style.setProperty('--r',r);t.style.transform='rotate('+r+')';
+    t.addEventListener('click',e=>{e.stopPropagation();openPC(c)});
+    stage.insertBefore(t,stage.firstChild);tabs.push(t);
+    requestAnimationFrame(()=>t.classList.add('on'));
+  });
+}
+function sizePC(){if(!curCard)return;const r=curCard.ratio;let w=Math.min(innerWidth*0.9,(innerHeight-90)*r);
+  pc.style.width=w+'px';pc.style.height=(w/r)+'px';pc.style.fontSize=(Math.min(w,(w/r))/(r<1?24:30))+'px'}
+function openPC(c){
+  curCard=c;pcin.innerHTML='';
+  const f=document.createElement('div');f.className='pc-f';f.innerHTML='<img alt="明信片正面" src="'+c.front+'">';
+  const b=document.createElement('div');
+  if(c.back==='text'){b.className='pc-b'+(c.ratio<1?' port':'');b.appendChild(document.getElementById('pcText').content.cloneNode(true))}
+  else{b.className='pc-b imgb';b.innerHTML='<img alt="明信片背面" src="'+c.back+'">'}
+  pcin.append(f,b);
+  pc.classList.remove('flip');sizePC();pcm.classList.add('on');pc.style.animation='none';pc.offsetWidth;pc.style.animation='';
+}
+function closePC(){pcm.classList.remove('on')}
+pc.addEventListener('click',e=>{e.stopPropagation();pc.classList.toggle('flip')});
+pcm.addEventListener('click',closePC);
+addEventListener('keydown',e=>{if(pcm.classList.contains('on')){if(e.key==='Escape')closePC();e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>{if(pcm.classList.contains('on'))sizePC()});
+bPrev.onclick=()=>go(-1);bNext.onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){e.preventDefault();go(dx<0?1:-1)}sx=null});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+build();
+</script>
+</body>
+</html>
