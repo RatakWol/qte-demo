@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROLOGUE 開場原聲</title>
+<style>
+  :root{--bg1:#1b1430;--bg2:#0c0a18;--gold:#d8b46a;--gold2:#f1d9a0;--ink:#eadfc8;--red:#7a1d22}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:radial-gradient(ellipse at 50% 20%,var(--bg1),var(--bg2) 70%) fixed;color:var(--ink);
+    font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;-webkit-tap-highlight-color:transparent}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 12%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 60%,#ffe9b0aa 50%,transparent 51%),radial-gradient(1px 1px at 30% 80%,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 55% 45%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 65%,#ffe9b088 50%,transparent 51%)}
+  main{max-width:520px;margin:0 auto;padding:28px 18px calc(150px + env(safe-area-inset-bottom))}
+  header{text-align:center;letter-spacing:.1em}
+  header .k{font-size:11px;color:var(--gold);opacity:.85}
+  header h1{font-size:22px;font-weight:600;color:var(--gold2);margin:6px 0 4px;letter-spacing:.12em}
+  header .s{font-size:12px;opacity:.6}
+
+  .box{position:relative;width:180px;height:180px;margin:26px auto 10px}
+  .gear{position:absolute;inset:0;animation:spin 14s linear infinite;animation-play-state:paused}
+  .gear.small{inset:auto;width:70px;height:70px;right:-14px;bottom:-6px;animation-direction:reverse;animation-duration:5.4s}
+  body.playing .gear{animation-play-state:running}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .key{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);transition:transform .6s}
+  body.playing .key{animation:wind 3.2s ease-in-out infinite}
+  @keyframes wind{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-50%) rotate(-28deg)}}
+
+  .now{text-align:center;min-height:48px}
+  .now .n{font-size:11px;color:var(--gold);letter-spacing:.2em}
+  .now .t{font-size:18px;margin-top:4px;letter-spacing:.06em}
+
+  ol{list-style:none;margin-top:22px;border-top:1px solid #d8b46a33}
+  li{display:flex;align-items:center;gap:12px;padding:13px 6px;border-bottom:1px solid #d8b46a22;cursor:pointer;transition:background .2s}
+  li:hover{background:#ffffff08}
+  li .no{width:26px;height:26px;flex:none;border:1px solid #d8b46a77;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--gold)}
+  li .tx{flex:1;min-width:0}
+  li .tt{font-size:15px;letter-spacing:.04em}
+  li .ds{font-size:11px;opacity:.55;margin-top:3px;line-height:1.5}
+  li .tm{font-size:11px;opacity:.5;font-variant-numeric:tabular-nums;white-space:nowrap}
+  li.theme{border-bottom:1px solid #d8b46a55}
+  li.theme .tt{color:var(--gold2)}
+  li.on{background:linear-gradient(90deg,#7a1d2255,#7a1d2200)}
+  li.on .no{background:var(--gold);color:#1b1430;border-color:var(--gold)}
+  li.on .tt{color:var(--gold2)}
+  li.miss{opacity:.38;cursor:default}
+  li.miss .tm::after{content:"尚未收錄"}
+  li .tm b{font-weight:400;color:var(--gold);opacity:1}
+  .total{text-align:center;font-size:12px;color:var(--gold);margin-top:14px;letter-spacing:.1em;opacity:.85}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(#0c0a1800,#0c0a18 30%);}
+  .bar .in{max-width:520px;margin:0 auto}
+  .prog{display:flex;align-items:center;gap:10px;font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:3px;background:#d8b46a44;border-radius:2px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);border:none}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:none}
+  .ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px}
+  .ctl button{background:none;border:none;color:var(--gold2);cursor:pointer;display:grid;place-items:center}
+  .ctl button svg{width:26px;height:26px;fill:currentColor}
+  .ctl .pp{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#1b1430}
+  .ctl .pp svg{width:28px;height:28px}
+  .ctl .opt{font-family:inherit;font-size:11px;letter-spacing:.1em;opacity:.45;border:1px solid #d8b46a55;border-radius:20px;padding:4px 10px}
+  .ctl .opt.on{opacity:1;background:#d8b46a22}
+  .note{margin-top:26px;font-size:11px;opacity:.45;line-height:1.8;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="k">STARLIGHT GRAMARYE 2034・開場特別篇</div>
+    <h1>PROLOGUE 原聲</h1>
+    <div class="s">領主、侯爵與魔法公主｜開場三十分鐘</div>
+  </header>
+
+  <div class="box" aria-hidden="true">
+    <svg class="gear" viewBox="0 0 100 100"><g fill="none" stroke="#d8b46a" stroke-width="1.4">
+      <path id="g" d=""/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6"/>
+      <path d="M50 20V44M50 56V80M20 50H44M56 50H80"/></g></svg>
+    <svg class="gear small" viewBox="0 0 100 100"><g fill="none" stroke="#d8b46a99" stroke-width="2.4">
+      <path id="g2" d=""/><circle cx="50" cy="50" r="12"/></g></svg>
+    <svg class="key" viewBox="0 0 64 64"><g fill="#f1d9a0">
+      <path d="M30 8c-7 0-12 4-12 9s5 9 12 9h1v6h2v-6h1c7 0 12-4 12-9s-5-9-12-9h-4zm0 4h4c4 0 7 2 7 5s-3 5-7 5h-4c-4 0-7-2-7-5s3-5 7-5z"/>
+      <rect x="30" y="31" width="4" height="22" rx="1"/><rect x="25" y="50" width="14" height="5" rx="1.5"/></g></svg>
+  </div>
+
+  <div class="now"><div class="n" id="nowN">按下播放，上緊發條</div><div class="t" id="nowT"></div></div>
+
+  <div class="total" id="total"></div>
+  <ol id="list"></ol>
+
+  <p class="note">每一段對應開場的一個場景，右邊是連續播到這一段結束時的累計時間。<br>連續播放開啟時，一段結束會自動接下一段。</p>
+</main>
+
+<div class="bar"><div class="in">
+  <div class="prog"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+  <div class="ctl">
+    <button class="opt on" id="cont" title="連續播放">連續</button>
+    <button id="prev" title="上一段"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="pp" id="pp" title="播放"><svg viewBox="0 0 24 24"><path id="ppi" d="M8 5v14l11-7z"/></svg></button>
+    <button id="next" title="下一段"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button class="opt" id="loop" title="單段循環">循環</button>
+  </div>
+</div></div>
+
+<script>
+// ===== 曲目：之後把音檔放進 music/ 資料夾，檔名對上即可 =====
+const TRACKS=[
+  {src:'music/00.mp3',t:'開演前｜The Grand Finale',d:'觀眾入場時的等待音樂，也是整部開場的主旋律；播完燈暗，八音盒響起',time:'THEME',theme:true,gap:3},
+  {src:'music/01.mp3',t:'見習公主的魔法書',d:'八音盒開場，繪本書房展開，公主小試身手',time:'00:00–03:00'},
+  {src:'music/02.mp3',t:'會眨眼的花',d:'權杖上的紅寶石變成小花，巨型魔法書滑入',time:'03:00–06:00'},
+  {src:'music/03.mp3',t:'發條與棋盤的騎士',d:'咒語走音，布幕落下，黑白棋騎士一格一格地動',time:'06:00–09:30'},
+  {src:'music/04.mp3',t:'越轉越快的八音盒',d:'發條失控，公主被兩具人偶夾在中間',time:'09:30–13:00'},
+  {src:'music/05.mp3',t:'慢半拍的解除咒',d:'第一道復原咒，人回來了，節奏還是人偶的',time:'13:00–16:00'},
+  {src:'music/06.mp3',t:'手風琴華爾滋',d:'倒數，精準重拍，華爾滋炸開',time:'16:00–19:00'},
+  {src:'music/07.mp3?v=2',t:'流光華爾滋',d:'三人共舞，黑白對調',time:'19:00–23:00'},
+  {src:'music/08.mp3',t:'最後一圈',d:'換上魔術師燕尾，八音盒的主題回來了',time:'23:00–27:00'},
+  {src:'music/09.mp3?v=2',t:'交給星光',d:'扶正帽簷，遞出手杖，隱入光幕',time:'27:00–30:00'},
+];
+
+// gear teeth
+function gearPath(cx,cy,r1,r2,n){let d='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,w=Math.PI/n*.55;
+  const p=[[r1,a-w*1.3],[r2,a-w*.7],[r2,a+w*.7],[r1,a+w*1.3]].map(([r,t])=>(cx+r*Math.cos(t)).toFixed(2)+' '+(cy+r*Math.sin(t)).toFixed(2));
+  d+=(i?'L':'M')+p.join('L');}return d+'Z'}
+document.getElementById('g').setAttribute('d',gearPath(50,50,40,47,18));
+document.getElementById('g2').setAttribute('d',gearPath(50,50,34,46,9));
+
+const $=id=>document.getElementById(id), list=$('list');
+// 每段可設 start/end（秒）剪掉頭尾，xf＝跟下一段交叉淡入淡出的秒數
+const XF_DEFAULT=0;
+const decks=[new Audio(),new Audio()];decks.forEach(a=>{a.preload='auto'});
+let ctx=null,gains=[null,null];
+function initAudio(){ if(ctx) return; try{
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  decks.forEach((a,k)=>{const src=ctx.createMediaElementSource(a);const g=ctx.createGain();src.connect(g).connect(ctx.destination);gains[k]=g});
+}catch(e){ctx=null} }
+function setGain(k,v,t){ if(gains[k]){const g=gains[k].gain,now=ctx.currentTime;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(v,now+(t||0.02))} else decks[k].volume=v }
+let cur=0, idx=-1, cont=true, loop=false, fading=false, ok=TRACKS.map(()=>null);
+const A=()=>decks[cur];
+const fmt=s=>{if(!isFinite(s)||s<0)s=0;s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const st=i=>TRACKS[i].start||0;
+const durs=TRACKS.map(()=>null);
+function fmtLen(tr){return ''}
+function calcTotals(){
+  // 播放時間軸：每段從上一段開始交叉淡入的那一刻開始
+  let t=0,prev=-1;
+  TRACKS.forEach((tr,i)=>{
+    if(tr.theme){ if(durs[i])items[i].querySelector('.tm').textContent=fmt(durs[i]); return }
+    const el=items[i].querySelector('.tm');
+    if(ok[i]!==true||!durs[i]){ if(ok[i]===true)el.textContent='…'; else el.textContent=''; return }
+    const len=(tr.end||durs[i])-st(i);
+    if(prev>=0){ t-= (TRACKS[prev].xf??XF_DEFAULT) }
+    t+=len; prev=i;
+    el.innerHTML='累計 <b>'+fmt(Math.round(t))+'</b>';
+  });
+  $('total').textContent=prev>=0?'目前共 '+fmt(Math.round(t))+' ／ 30:00':'';
+}
+const en=(i,a)=>TRACKS[i].end||(a&&a.duration)||Infinity;
+
+TRACKS.forEach((tr,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<div class="no">${tr.theme?'♪':i}</div><div class="tx"><div class="tt">${tr.t}</div><div class="ds">${tr.d}</div></div><div class="tm">${tr.theme?fmtLen(tr):''}</div>`;
+  if(tr.theme)li.classList.add('theme');
+  li.onclick=()=>{if(ok[i]===false)return;play(i)};
+  list.appendChild(li);
+  fetch(tr.src,{method:'HEAD'}).then(r=>{ok[i]=r.ok;li.classList.toggle('miss',!r.ok);
+    if(r.ok){const m=new Audio();m.preload='metadata';m.onloadedmetadata=()=>{durs[i]=m.duration;calcTotals()};m.src=tr.src}else calcTotals()})
+    .catch(()=>{ok[i]=false;li.classList.add('miss');calcTotals()});
+});
+const items=[...list.children];
+function avail(i){return ok[i]!==false}
+function nextIdx(from,dir){for(let k=1;k<=TRACKS.length;k++){const j=from+dir*k;if(j<0||j>=TRACKS.length)return -1;if(avail(j))return j}return -1}
+
+function mark(i){const tr=TRACKS[i];idx=i;
+  items.forEach((el,k)=>el.classList.toggle('on',k===i));
+  $('nowN').textContent=tr.theme?'開演前':'第 '+i+' 段';$('nowT').textContent=tr.t;
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:tr.t,artist:'PROLOGUE 開場原聲',album:'STARLIGHT GRAMARYE 2034'})}}
+function load(a,i){a.src=TRACKS[i].src;const s0=st(i);if(s0){const f=()=>{a.currentTime=s0;a.removeEventListener('loadedmetadata',f)};a.addEventListener('loadedmetadata',f)}}
+function play(i){
+  initAudio(); if(ctx&&ctx.state==='suspended')ctx.resume();
+  fading=false; decks.forEach((a,k)=>{if(k!==cur){a.pause()}});
+  const a=A(); load(a,i); setGain(cur,1); a.play().catch(()=>{}); mark(i);
+}
+function crossTo(j){
+  fading=true; const from=cur, to=1-cur, xf=TRACKS[idx].xf??XF_DEFAULT;
+  const b=decks[to]; load(b,j); setGain(to,0,0.01); b.play().catch(()=>{});
+  setGain(to,1,xf); setGain(from,0,xf);
+  setTimeout(()=>{decks[from].pause();fading=false},xf*1000+80);
+  cur=to; mark(j);
+}
+function toggle(){
+  initAudio(); if(ctx&&ctx.state==='suspended')ctx.resume();
+  if(idx<0){const j=TRACKS.findIndex((t,k)=>avail(k));if(j<0){$('nowN').textContent='音樂還沒收錄喔';return}play(j);return}
+  A().paused?A().play():A().pause();
+}
+function setPlayingUI(on){document.body.classList.toggle('playing',on);$('ppi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}
+decks.forEach((a,k)=>{
+  a.addEventListener('play',()=>{if(k===cur)setPlayingUI(true)});
+  a.addEventListener('pause',()=>{if(k===cur)setPlayingUI(false)});
+  a.addEventListener('ended',()=>{if(k!==cur||fading)return;const i0=idx;if(loop){a.currentTime=st(idx);a.play();return}
+    if(cont){const j=nextIdx(idx,1);if(j<0)return;const g=TRACKS[idx].gap;if(g){$('nowN').textContent='燈暗……';setTimeout(()=>{if(A().paused&&idx===i0)play(j)},g*1000)}else play(j)}});
+  a.addEventListener('error',()=>{if(k!==cur||idx<0)return;ok[idx]=false;items[idx].classList.add('miss')});
+});
+let seeking=false;const sk=$('seek');
+setInterval(()=>{
+  if(idx<0)return; const a=A(), s0=st(idx), e=en(idx,a), len=e-s0, t=a.currentTime-s0;
+  if(!seeking){$('cur').textContent=fmt(t);$('dur').textContent=fmt(len);if(isFinite(len)&&len>0)sk.value=t/len*1000}
+  if(a.paused||fading)return;
+  const xf=TRACKS[idx].xf??XF_DEFAULT;
+  if(loop){ if(TRACKS[idx].end&&a.currentTime>=e){a.currentTime=s0} return }
+  if(cont&&!TRACKS[idx].gap&&isFinite(e)&&a.currentTime>=e-xf){const j=nextIdx(idx,1);if(j>=0){crossTo(j);return}}
+  if(TRACKS[idx].end&&a.currentTime>=e){a.pause()}
+},100);
+sk.addEventListener('input',()=>{seeking=true;const a=A(),s0=st(idx),len=en(idx,a)-s0;if(isFinite(len))$('cur').textContent=fmt(sk.value/1000*len)});
+sk.addEventListener('change',()=>{const a=A(),s0=st(idx),len=en(idx,a)-s0;if(isFinite(len))a.currentTime=s0+sk.value/1000*len;seeking=false});
+
+$('pp').onclick=toggle;
+$('prev').onclick=()=>{const a=A();if(idx>=0&&a.currentTime-st(idx)>3){a.currentTime=st(idx);return}const j=nextIdx(idx<0?TRACKS.length:idx,-1);if(j>=0)play(j)};
+$('next').onclick=()=>{const j=nextIdx(idx,1);if(j>=0)play(j)};
+$('cont').onclick=e=>{cont=!cont;e.currentTarget.classList.toggle('on',cont)};
+$('loop').onclick=e=>{loop=!loop;e.currentTarget.classList.toggle('on',loop)};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle()}});
+if('mediaSession' in navigator){
+  navigator.mediaSession.setActionHandler('play',()=>A().play());
+  navigator.mediaSession.setActionHandler('pause',()=>A().pause());
+  navigator.mediaSession.setActionHandler('previoustrack',()=>$('prev').onclick());
+  navigator.mediaSession.setActionHandler('nexttrack',()=>$('next').onclick());
+}
+</script>
+</body>
+</html>
