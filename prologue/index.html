@@ -29,8 +29,12 @@
   .face img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
   .face.front{box-shadow:inset 14px 0 18px -12px #0006}
   .face.back{box-shadow:inset -14px 0 18px -12px #0006}
-  .face::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg,#0000 85%,#0001)}
+  .face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
+  /* 書脊陰影：右頁在左緣、左頁在右緣 */
+  .face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 2.5%,rgba(0,0,0,.06) 7%,rgba(0,0,0,0) 13%),
+    linear-gradient(90deg,rgba(0,0,0,0) 94%,rgba(0,0,0,.06) 100%)}
+  .face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 2.5%,rgba(0,0,0,.06) 7%,rgba(0,0,0,0) 13%),
+    linear-gradient(270deg,rgba(0,0,0,0) 94%,rgba(0,0,0,.06) 100%)}
   .book .shadow{position:absolute;inset:6px -6px -10px 6px;background:#000;filter:blur(18px);opacity:.55;z-index:-1;transition:all .7s}
   /* single mode */
   .single{position:relative}
@@ -172,6 +176,16 @@ const PAGES=[
   {src:'img/p21.jpg',label:'P.21'},
   {src:'img/p22.jpg',label:'P.22'},
   {src:'img/p23.jpg',label:'P.23',inserts:[{front:'img/pc23a_front.jpg',ratio:3/4,back:'text'},{front:'img/pc23b_front.jpg',ratio:4/3,back:'img/pc23b_back.jpg'}]},
+  {src:'img/p24.jpg',label:'P.24'},
+  {src:'img/p25.jpg',label:'P.25'},
+  {src:'img/p26.jpg',label:'P.26'},
+  {src:'img/p27.jpg',label:'P.27'},
+  {src:'img/p28.jpg',label:'P.28'},
+  {src:'img/p29.jpg',label:'P.29'},
+  {src:'img/p30.jpg',label:'P.30'},
+  {src:'img/p31.jpg',label:'P.31'},
+  {src:'img/p32.jpg',label:'P.32'},
+  {blank:true,label:'封底內頁'},
   {ph:'PROLOGUE',sub:'封底',dark:true,label:'封底'}
 ];
 const SP=PAGES.filter(p=>!p.blank);
