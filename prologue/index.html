@@ -72,6 +72,8 @@
   @keyframes pcIn{from{transform:translateY(40%) rotate(-6deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
   .pc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.05,.2,1)}
   .pc.flip .pc-in{transform:rotateY(180deg)}
+  .pc.turn{transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+  .pc.turn.flip{transform:rotate(-90deg)}
   .pc-f,.pc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden;
     box-shadow:0 20px 50px #000c}
   .pc-f{background:#fff;padding:3.2%}
@@ -180,7 +182,7 @@ const PAGES=[
   {src:'img/p29.jpg',label:'P.29'},
   {src:'img/p30.jpg',label:'P.30'},
   {src:'img/p31.jpg',label:'P.31'},
-  {src:'img/p32.jpg',label:'P.32'},
+  {src:'img/p32.jpg',label:'P.32',inserts:[{front:'img/pc32_front.jpg',ratio:3/4,back:'img/pc32_back.jpg',turn:true}]},
   {blank:true,label:'封底內頁'},
   {src:'img/back.jpg',label:'封底'}
 ];
@@ -291,6 +293,7 @@ function updateTab(){
   });
 }
 function sizePC(){if(!curCard)return;const r=curCard.ratio;let w=Math.min(innerWidth*0.9,(innerHeight-90)*r);
+  if(curCard.turn)w=Math.min(w,(innerHeight-90)*r,innerWidth*0.9*r,(innerHeight-90));
   pc.style.width=w+'px';pc.style.height=(w/r)+'px';pc.style.fontSize=(Math.min(w,(w/r))/(r<1?24:30))+'px'}
 function openPC(c){
   curCard=c;pcin.innerHTML='';
@@ -299,7 +302,7 @@ function openPC(c){
   if(c.back==='text'){b.className='pc-b'+(c.ratio<1?' port':'');b.appendChild(document.getElementById('pcText').content.cloneNode(true))}
   else{b.className='pc-b imgb';b.innerHTML='<img alt="明信片背面" src="'+c.back+'">'}
   pcin.append(f,b);
-  pc.classList.remove('flip');sizePC();pcm.classList.add('on');pc.style.animation='none';pc.offsetWidth;pc.style.animation='';
+  pc.classList.remove('flip');pc.classList.toggle('turn',!!c.turn);sizePC();pcm.classList.add('on');pc.style.animation='none';pc.offsetWidth;pc.style.animation='';
 }
 function closePC(){pcm.classList.remove('on')}
 pc.addEventListener('click',e=>{e.stopPropagation();pc.classList.toggle('flip')});
