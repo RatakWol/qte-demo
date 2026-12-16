@@ -68,6 +68,19 @@
   .ctl .opt{font-family:inherit;font-size:11px;letter-spacing:.1em;opacity:.45;border:1px solid #d8b46a55;border-radius:20px;padding:4px 10px}
   .ctl .opt.on{opacity:1;background:#d8b46a22}
   .note{margin-top:26px;font-size:11px;opacity:.45;line-height:1.8;text-align:center}
+
+  .lyrbtn{margin-left:8px;font-family:inherit;font-size:11px;letter-spacing:.1em;color:var(--gold2);background:#d8b46a1a;border:1px solid #d8b46a66;border-radius:12px;padding:3px 9px;cursor:pointer;vertical-align:middle}
+  .lyr{position:fixed;inset:0;z-index:50;background:#07051099;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+  .lyr[hidden]{display:none}
+  .lyr-card{position:relative;max-width:440px;width:100%;max-height:82vh;overflow:auto;background:linear-gradient(#1d1633,#120e22);border:1px solid #d8b46a66;border-radius:14px;padding:26px 22px 20px;box-shadow:0 20px 60px #000a}
+  .lyr-x{position:absolute;right:10px;top:8px;background:none;border:none;color:var(--gold2);font-size:24px;cursor:pointer}
+  .lyr-h{text-align:center;color:var(--gold2);font-size:19px;letter-spacing:.08em}
+  .lyr-s{text-align:center;font-size:11px;opacity:.55;letter-spacing:.2em;margin:4px 0 14px}
+  .lyr-sec{font-size:10px;letter-spacing:.25em;color:var(--gold);opacity:.75;margin:18px 0 6px;text-transform:uppercase}
+  .lyr p{margin:0 0 9px;line-height:1.45}
+  .lyr .en{display:block;font-size:14px}
+  .lyr .zh{display:block;font-size:11.5px;opacity:.55;font-style:italic}
+  .lyr-end{text-align:center;color:var(--gold);opacity:.6;margin-top:16px}
 </style>
 </head>
 <body>
@@ -101,6 +114,7 @@
   <p class="note">每一首對應開場的一個場景，右邊是連續播到這一首結束時的累計時間。<br>連續播放開啟時，一段結束會自動接下一段。</p>
 </main>
 
+<div id="lyr" class="lyr" hidden><div class="lyr-card"><button class="lyr-x" id="lyrX" aria-label="關閉">×</button><div class="lyr-h">The Grand Starlight</div><div class="lyr-s">千秋樂限定・隱藏曲</div><div class="lyr-sec">Verse 1</div><p><span class="en">A tiny box of music, wound by little hands</span><span class="zh">一個小小的音樂盒，被小小的手轉上發條</span></p><p><span class="en">A tune I used to know before I understood</span><span class="zh">一首我很早就認得的旋律，早在我明白它之前</span></p><p><span class="en">I lost the light for years, but never lost the sound</span><span class="zh">我失去光好多年，卻從沒失去這個聲音</span></p><p><span class="en">Somewhere in the dark, I heard you play</span><span class="zh">在黑暗裡的某處，我聽見你在演奏</span></p><div class="lyr-sec">Pre-Chorus</div><p><span class="en">Others held your hand along the winding way</span><span class="zh">在那條彎彎曲曲的路上，有人牽著你的手</span></p><p><span class="en">They taught you how to stand, they taught you how to stay</span><span class="zh">他們教你怎麼站穩，教你怎麼留下來</span></p><div class="lyr-sec">Chorus</div><p><span class="en">So shine, little star, the stage is yours tonight</span><span class="zh">所以發光吧，小星星，今晚的舞台是你的</span></p><p><span class="en">The key is turning now, the curtain&#39;s full of light</span><span class="zh">發條正在轉動，布幕上滿是光</span></p><p><span class="en">Every step from here is yours and yours alone</span><span class="zh">從這裡開始的每一步，都只屬於你自己</span></p><p><span class="en">星の光は あなたのもの</span><span class="zh">星光，是屬於你的</span></p><div class="lyr-sec">Verse 2</div><p><span class="en">They gave you back the cane, they bowed and stepped away</span><span class="zh">他們把手杖交還給你，鞠躬，然後退開</span></p><p><span class="en">Two shadows in the glow who never asked to stay</span><span class="zh">光裡的兩道身影，從來沒要求留下</span></p><p><span class="en">And I&#39;m the quiet voice beyond the velvet seam</span><span class="zh">而我是天鵝絨布幕縫隙之後，那個安靜的聲音</span></p><p><span class="en">Singing what I couldn&#39;t say, you were always the dream</span><span class="zh">唱著我說不出口的話：你一直就是那個夢</span></p><div class="lyr-sec">Bridge</div><p><span class="en">If you hear a song you think you used to know</span><span class="zh">如果你聽見一首，好像曾經聽過的歌</span></p><p><span class="en">It&#39;s only me, it&#39;s only me</span><span class="zh">那只是我，只是我</span></p><p><span class="en">Letting go</span><span class="zh">在放手</span></p><div class="lyr-sec">Final Chorus</div><p><span class="en">So shine, little star, the stage is yours tonight</span><span class="zh">所以發光吧，小星星，今晚的舞台是你的</span></p><p><span class="en">The key is turning now, the curtain&#39;s full of light</span><span class="zh">發條正在轉動，布幕上滿是光</span></p><p><span class="en">Go on, little star, this journey is your own</span><span class="zh">去吧，小星星，這段旅程是你自己的</span></p><p><span class="en">星の光は あなたのもの</span><span class="zh">星光，是屬於你的</span></p><div class="lyr-end">★</div></div></div>
 <div class="bar"><div class="in">
   <div class="prog"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
   <div class="ctl">
@@ -169,9 +183,9 @@ const en=(i,a)=>TRACKS[i].end||(a&&a.duration)||Infinity;
 
 TRACKS.forEach((tr,i)=>{
   const li=document.createElement('li');
-  li.innerHTML=`<div class="no">${tr.theme?'♪':tr.hidden?'★':i}</div><div class="tx"><div class="tt">${tr.t}</div><div class="ds">${tr.d}</div></div><div class="tm">${tr.theme?fmtLen(tr):''}</div>`;
+  li.innerHTML=`<div class="no">${tr.theme?'♪':tr.hidden?'★':i}</div><div class="tx"><div class="tt">${tr.t}${tr.hidden?'<button class="lyrbtn">歌詞</button>':''}</div><div class="ds">${tr.d}</div></div><div class="tm">${tr.theme?fmtLen(tr):''}</div>`;
   if(tr.theme)li.classList.add('theme');if(tr.hidden)li.classList.add('hid');
-  li.onclick=()=>{if(ok[i]===false)return;play(i)};
+  li.onclick=e=>{if(e.target.closest('.lyrbtn')){e.stopPropagation();$('lyr').hidden=false;return}if(ok[i]===false)return;play(i)};
   list.appendChild(li);
   fetch(tr.src,{method:'HEAD'}).then(r=>{ok[i]=r.ok;li.classList.toggle('miss',!r.ok);
     if(r.ok){const m=new Audio();m.preload='metadata';m.onloadedmetadata=()=>{durs[i]=m.duration;calcTotals()};m.src=tr.src}else calcTotals()})
@@ -225,6 +239,7 @@ sk.addEventListener('input',()=>{seeking=true;const a=A(),s0=st(idx),len=en(idx,
 sk.addEventListener('change',()=>{const a=A(),s0=st(idx),len=en(idx,a)-s0;if(isFinite(len))a.currentTime=s0+sk.value/1000*len;seeking=false});
 
 $('pp').onclick=toggle;
+$('lyrX').onclick=()=>{$('lyr').hidden=true};$('lyr').onclick=e=>{if(e.target.id==='lyr')$('lyr').hidden=true};
 $('prev').onclick=()=>{const a=A();if(idx>=0&&a.currentTime-st(idx)>3){a.currentTime=st(idx);return}const j=nextIdx(idx<0?TRACKS.length:idx,-1);if(j>=0)play(j)};
 $('next').onclick=()=>{const j=nextIdx(idx,1);if(j>=0)play(j)};
 $('cont').onclick=e=>{cont=!cont;e.currentTarget.classList.toggle('on',cont)};
