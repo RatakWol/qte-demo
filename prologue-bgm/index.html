@@ -43,6 +43,8 @@
   li .tm{font-size:11px;opacity:.5;font-variant-numeric:tabular-nums;white-space:nowrap}
   li.theme{border-bottom:1px solid #d8b46a55}
   li.theme .tt{color:var(--gold2)}
+  li.hid{border-top:1px dashed #d8b46a55;margin-top:8px}
+  li.hid .tt{font-style:italic;color:var(--gold2)}
   li.on{background:linear-gradient(90deg,#7a1d2255,#7a1d2200)}
   li.on .no{background:var(--gold);color:#1b1430;border-color:var(--gold)}
   li.on .tt{color:var(--gold2)}
@@ -109,16 +111,17 @@
 <script>
 // ===== 曲目：之後把音檔放進 music/ 資料夾，檔名對上即可 =====
 const TRACKS=[
-  {src:'music/00.mp3',t:'開演前｜The Grand Finale',d:'觀眾入場時的等待音樂，也是整部開場的主旋律；播完燈暗，八音盒響起',time:'THEME',theme:true,gap:3},
-  {src:'music/01.mp3',t:'見習公主的魔法書',d:'八音盒開場，繪本書房展開，公主小試身手',time:'00:00–03:00'},
-  {src:'music/02.mp3',t:'會眨眼的花',d:'權杖上的紅寶石變成小花，巨型魔法書滑入',time:'03:00–06:00'},
-  {src:'music/03.mp3',t:'發條與棋盤的騎士',d:'咒語走音，布幕落下，黑白棋騎士一格一格地動',time:'06:00–09:30'},
-  {src:'music/04.mp3',t:'越轉越快的八音盒',d:'發條失控，公主被兩具人偶夾在中間',time:'09:30–13:00'},
-  {src:'music/05.mp3',t:'慢半拍的解除咒',d:'第一道復原咒，人回來了，節奏還是人偶的',time:'13:00–16:00'},
-  {src:'music/06.mp3',t:'手風琴華爾滋',d:'倒數，精準重拍，華爾滋炸開',time:'16:00–19:00'},
-  {src:'music/07.mp3?v=2',t:'流光華爾滋',d:'三人共舞，黑白對調',time:'19:00–23:00'},
-  {src:'music/08.mp3',t:'最後一圈',d:'換上魔術師燕尾，八音盒的主題回來了',time:'23:00–27:00'},
-  {src:'music/09.mp3?v=2',t:'交給星光',d:'扶正帽簷，遞出手杖，隱入光幕',time:'27:00–30:00'},
+  {src:'music/00.mp3',gapText:'燈暗……',t:'開演前｜The Grand Finale',d:'觀眾入場時的等待音樂，也是整部開場的主旋律；播完燈暗，八音盒響起',time:'THEME',theme:true,gap:3},
+  {src:'music/01.mp3?v=3',t:'星光的音樂盒',d:'八音盒開場，繪本書房展開，公主小試身手',time:'00:00–03:00'},
+  {src:'music/02.mp3?v=3',t:'眨眼的小花',d:'權杖上的紅寶石變成小花，巨型魔法書滑入',time:'03:00–06:00'},
+  {src:'music/03.mp3?v=3',t:'發條與棋盤的騎士',d:'咒語走音，布幕落下，黑白棋騎士一格一格地動',time:'06:00–09:30'},
+  {src:'music/04.mp3?v=3',t:'越轉越快的八音盒',d:'發條失控，公主被兩具人偶夾在中間',time:'09:30–13:00'},
+  {src:'music/05.mp3?v=3',t:'慢半拍的解除咒',d:'第一道復原咒，人回來了，節奏還是人偶的',time:'13:00–16:00'},
+  {src:'music/06.mp3?v=3',t:'手風琴華爾滋',d:'倒數，精準重拍，華爾滋炸開',time:'16:00–19:00'},
+  {src:'music/07.mp3?v=3',t:'流光華爾滋',d:'三人共舞，黑白對調',time:'19:00–23:00'},
+  {src:'music/08.mp3?v=3',t:'最後一圈',d:'換上魔術師燕尾，八音盒的主題回來了',time:'23:00–27:00'},
+  {src:'music/09.mp3?v=3',gap:6,gapText:'……',t:'交給星光',d:'扶正帽簷，遞出手杖，隱入光幕',time:'27:00–30:00'},
+  {src:'music/10.mp3',t:'The Grand Starlight',d:'千秋樂限定・隱藏曲',time:'',hidden:true},
 ];
 
 // gear teeth
@@ -148,7 +151,7 @@ function calcTotals(){
   // 播放時間軸：每段從上一段開始交叉淡入的那一刻開始
   let t=0,prev=-1;
   TRACKS.forEach((tr,i)=>{
-    if(tr.theme){ if(durs[i])items[i].querySelector('.tm').textContent=fmt(durs[i]); return }
+    if(tr.theme||tr.hidden){ if(durs[i])items[i].querySelector('.tm').textContent=(tr.hidden?'隱藏曲 ':'')+fmt(durs[i]); return }
     const el=items[i].querySelector('.tm');
     if(ok[i]!==true||!durs[i]){ if(ok[i]===true)el.textContent='…'; else el.textContent=''; return }
     const len=(tr.end||durs[i])-st(i);
@@ -156,14 +159,14 @@ function calcTotals(){
     t+=len; prev=i;
     el.innerHTML='累計 <b>'+fmt(Math.round(t))+'</b>';
   });
-  $('total').textContent=prev>=0?'目前共 '+fmt(Math.round(t))+' ／ 30:00':'';
+  $('total').textContent=prev>=0?'開場原聲 全長 '+fmt(Math.round(t)):'';
 }
 const en=(i,a)=>TRACKS[i].end||(a&&a.duration)||Infinity;
 
 TRACKS.forEach((tr,i)=>{
   const li=document.createElement('li');
-  li.innerHTML=`<div class="no">${tr.theme?'♪':i}</div><div class="tx"><div class="tt">${tr.t}</div><div class="ds">${tr.d}</div></div><div class="tm">${tr.theme?fmtLen(tr):''}</div>`;
-  if(tr.theme)li.classList.add('theme');
+  li.innerHTML=`<div class="no">${tr.theme?'♪':tr.hidden?'★':i}</div><div class="tx"><div class="tt">${tr.t}</div><div class="ds">${tr.d}</div></div><div class="tm">${tr.theme?fmtLen(tr):''}</div>`;
+  if(tr.theme)li.classList.add('theme');if(tr.hidden)li.classList.add('hid');
   li.onclick=()=>{if(ok[i]===false)return;play(i)};
   list.appendChild(li);
   fetch(tr.src,{method:'HEAD'}).then(r=>{ok[i]=r.ok;li.classList.toggle('miss',!r.ok);
@@ -176,7 +179,7 @@ function nextIdx(from,dir){for(let k=1;k<=TRACKS.length;k++){const j=from+dir*k;
 
 function mark(i){const tr=TRACKS[i];idx=i;
   items.forEach((el,k)=>el.classList.toggle('on',k===i));
-  $('nowN').textContent=tr.theme?'開演前':'第 '+i+' 段';$('nowT').textContent=tr.t;
+  $('nowN').textContent=tr.theme?'開演前':tr.hidden?'隱藏曲':'第 '+i+' 段';$('nowT').textContent=tr.t;
   if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:tr.t,artist:'PROLOGUE 開場原聲',album:'STARLIGHT GRAMARYE 2034'})}}
 function load(a,i){a.src=TRACKS[i].src;const s0=st(i);if(s0){const f=()=>{a.currentTime=s0;a.removeEventListener('loadedmetadata',f)};a.addEventListener('loadedmetadata',f)}}
 function play(i){
@@ -201,7 +204,7 @@ decks.forEach((a,k)=>{
   a.addEventListener('play',()=>{if(k===cur)setPlayingUI(true)});
   a.addEventListener('pause',()=>{if(k===cur)setPlayingUI(false)});
   a.addEventListener('ended',()=>{if(k!==cur||fading)return;const i0=idx;if(loop){a.currentTime=st(idx);a.play();return}
-    if(cont){const j=nextIdx(idx,1);if(j<0)return;const g=TRACKS[idx].gap;if(g){$('nowN').textContent='燈暗……';setTimeout(()=>{if(A().paused&&idx===i0)play(j)},g*1000)}else play(j)}});
+    if(cont){const j=nextIdx(idx,1);if(j<0)return;const g=TRACKS[idx].gap;if(g){$('nowN').textContent=TRACKS[i0].gapText||'……';setTimeout(()=>{if(A().paused&&idx===i0)play(j)},g*1000)}else play(j)}});
   a.addEventListener('error',()=>{if(k!==cur||idx<0)return;ok[idx]=false;items[idx].classList.add('miss')});
 });
 let seeking=false;const sk=$('seek');
