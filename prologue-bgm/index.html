@@ -25,9 +25,9 @@
   .gear.small{inset:auto;width:70px;height:70px;right:-14px;bottom:-6px;animation-direction:reverse;animation-duration:5.4s}
   body.playing .gear{animation-play-state:running}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .key{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);transition:transform .6s}
+  .key{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);transition:transform .6s}
   body.playing .key{animation:wind 3.2s ease-in-out infinite}
-  @keyframes wind{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-50%) rotate(-28deg)}}
+  @keyframes wind{0%,100%{transform:translate(-50%,-52%) rotate(-6deg)}50%{transform:translate(-50%,-48%) rotate(6deg)}}
 
   .now{text-align:center;min-height:48px}
   .now .n{font-size:11px;color:var(--gold);letter-spacing:.2em}
@@ -81,12 +81,14 @@
   <div class="box" aria-hidden="true">
     <svg class="gear" viewBox="0 0 100 100"><g fill="none" stroke="#d8b46a" stroke-width="1.4">
       <path id="g" d=""/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="6"/>
-      <path d="M50 20V44M50 56V80M20 50H44M56 50H80"/></g></svg>
+      <circle cx="50" cy="50" r="29.2" fill="#140f24" stroke="none"/></g></svg>
     <svg class="gear small" viewBox="0 0 100 100"><g fill="none" stroke="#d8b46a99" stroke-width="2.4">
       <path id="g2" d=""/><circle cx="50" cy="50" r="12"/></g></svg>
     <svg class="key" viewBox="0 0 64 64"><g fill="#f1d9a0">
-      <path d="M30 8c-7 0-12 4-12 9s5 9 12 9h1v6h2v-6h1c7 0 12-4 12-9s-5-9-12-9h-4zm0 4h4c4 0 7 2 7 5s-3 5-7 5h-4c-4 0-7-2-7-5s3-5 7-5z"/>
-      <rect x="30" y="31" width="4" height="22" rx="1"/><rect x="25" y="50" width="14" height="5" rx="1.5"/></g></svg>
+      <path d="M22 46C21.5 39 24.5 34.5 30 30.5C26.5 31 22.5 33 19.5 35.2C16.8 37 13.6 34.2 15.4 30.6C18.6 24.8 23.4 18.6 29.6 14.4L28.6 7.6L32.8 11.6L35.2 6.8L37.4 13C44.6 16.2 48.6 24.4 47.6 33.6C47 39.4 44.6 42.6 44.4 46Z"/>
+      <rect x="19" y="46.5" width="26" height="4.5" rx="1.6"/><rect x="15" y="52" width="34" height="6" rx="2"/></g>
+      <circle cx="31.2" cy="19.6" r="1.7" fill="#1b1430"/>
+      <path d="M38.5 17.5C42 21 43.6 26 43 32.5M36 22.5C38.4 25.5 39.2 29 38.8 33" fill="none" stroke="#1b1430" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></svg>
   </div>
 
   <div class="now"><div class="n" id="nowN">按下播放，上緊發條</div><div class="t" id="nowT"></div></div>
