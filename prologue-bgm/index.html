@@ -39,7 +39,7 @@
   li .no{width:26px;height:26px;flex:none;border:1px solid #d8b46a77;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--gold)}
   li .tx{flex:1;min-width:0}
   li .tt{font-size:15px;letter-spacing:.04em}
-  li .ds{font-size:11px;opacity:.55;margin-top:3px;line-height:1.5}
+  li .ds{font-size:11.5px;opacity:.6;margin-top:3px;line-height:1.5;font-style:italic;letter-spacing:.03em}
   li .tm{font-size:11px;opacity:.5;font-variant-numeric:tabular-nums;white-space:nowrap}
   li.theme{border-bottom:1px solid #d8b46a55}
   li.theme .tt{color:var(--gold2)}
@@ -98,7 +98,7 @@
   <div class="total" id="total"></div>
   <ol id="list"></ol>
 
-  <p class="note">每一段對應開場的一個場景，右邊是連續播到這一段結束時的累計時間。<br>連續播放開啟時，一段結束會自動接下一段。</p>
+  <p class="note">每一首對應開場的一個場景，右邊是連續播到這一首結束時的累計時間。<br>連續播放開啟時，一段結束會自動接下一段。</p>
 </main>
 
 <div class="bar"><div class="in">
@@ -115,17 +115,17 @@
 <script>
 // ===== 曲目：之後把音檔放進 music/ 資料夾，檔名對上即可 =====
 const TRACKS=[
-  {src:'music/00.mp3',gapText:'燈暗……',t:'開演前｜The Grand Finale',d:'觀眾入場時的等待音樂，也是整部開場的主旋律；播完燈暗，八音盒響起',time:'THEME',theme:true,gap:3},
-  {src:'music/01.mp3?v=3',t:'Starlight Music Box',d:'八音盒開場，繪本書房展開，公主小試身手',time:'00:00–03:00'},
-  {src:'music/02.mp3?v=3',t:'眨眼的小花',d:'權杖上的紅寶石變成小花，巨型魔法書滑入',time:'03:00–06:00'},
-  {src:'music/03.mp3?v=3',t:'發條與棋盤的騎士',d:'咒語走音，布幕落下，黑白棋騎士一格一格地動',time:'06:00–09:30'},
-  {src:'music/04.mp3?v=3',t:'越轉越快的八音盒',d:'發條失控，公主被兩具人偶夾在中間',time:'09:30–13:00'},
-  {src:'music/05.mp3?v=3',t:'慢半拍的解除咒',d:'第一道復原咒，人回來了，節奏還是人偶的',time:'13:00–16:00'},
-  {src:'music/06.mp3?v=3',t:'手風琴華爾滋',d:'倒數，精準重拍，華爾滋炸開',time:'16:00–19:00'},
-  {src:'music/07.mp3?v=5',t:'流光華爾滋',d:'三人共舞，黑白對調',time:'19:00–23:00'},
-  {src:'music/08.mp3?v=3',t:'最後一圈',d:'換上魔術師燕尾，八音盒的主題回來了',time:'23:00–27:00'},
-  {src:'music/09.mp3?v=3',gap:6,gapText:'……',t:'Starlight Music Box × The Grand Finale',d:'扶正帽簷，遞出手杖，隱入光幕',time:'27:00–30:00'},
-  {src:'music/10.mp3',t:'The Grand Starlight',d:'千秋樂限定・隱藏曲',time:'',hidden:true},
+  {src:'music/00.mp3',gapText:'燈暗……',t:'開演前｜The Grand Finale',d:'請入座。燈暗之前，先讓這段旋律記住你。',time:'THEME',theme:true,gap:3},
+  {src:'music/01.mp3?v=3',t:'Starlight Music Box',d:'發條轉三圈，故事就開始了。',time:'00:00–03:00'},
+  {src:'music/02.mp3?v=3',t:'眨眼的小花',d:'看好了，魔術只發生在你眨眼的那一瞬間。',time:'03:00–06:00'},
+  {src:'music/03.mp3?v=3',t:'發條與棋盤的騎士',d:'一格、一格、再一格。咒語好像有哪裡唸錯了。',time:'06:00–09:30'},
+  {src:'music/04.mp3?v=3',t:'越轉越快的八音盒',d:'停不下來的不只是發條，還有台下的笑聲。',time:'09:30–13:00'},
+  {src:'music/05.mp3?v=3',t:'慢半拍的解除咒',d:'回來了，只是還慢了半拍。',time:'13:00–16:00'},
+  {src:'music/06.mp3?v=3',t:'手風琴華爾滋',d:'重拍落下的那一刻，請和身邊的人一起轉圈。',time:'16:00–19:00'},
+  {src:'music/07.mp3?v=5',t:'流光華爾滋',d:'黑與白交換了位置，光替他們記住每一步。',time:'19:00–23:00'},
+  {src:'music/08.mp3?v=3',t:'最後一圈',d:'慢一點也沒關係，這一圈，想跳得久一點。',time:'23:00–27:00'},
+  {src:'music/09.mp3?v=3',gap:6,gapText:'……',t:'Starlight Music Box × The Grand Finale',d:'帽簷扶正了，接下來的路，請自己走。',time:'27:00–30:00'},
+  {src:'music/10.mp3',t:'The Grand Starlight',d:'給在星光裡出發的你。',time:'',hidden:true},
 ];
 
 // gear teeth
