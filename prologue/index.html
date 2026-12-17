@@ -113,7 +113,9 @@
   .mbox.on .glow{opacity:1}
   .mbox .lbl{display:block;text-align:center;font-size:10px;letter-spacing:.12em;color:#e8d6a6;opacity:.65;margin-top:3px;font-family:inherit}
   .mbox.on .lbl{opacity:.9}
-  @media (max-width:600px){.mbox{width:64px;right:8px;bottom:8px}}
+  .ostlink{position:fixed;right:14px;bottom:118px;z-index:60;width:84px;text-align:center;font-size:11px;letter-spacing:.1em;color:#e8d6a6;text-decoration:none;border:1px solid #c9a24a88;border-radius:12px;padding:4px 0;background:#0008}
+  .ostlink:hover{background:#c9a24a33}
+  @media (max-width:600px){.mbox{width:64px;right:8px;bottom:8px}.ostlink{width:64px;right:8px;bottom:92px;font-size:10px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/lxgwwenkaitc-regular.css">
 </head>
@@ -352,17 +354,19 @@ build();
   </svg>
   <span class="lbl" id="mbLbl">♪ 按一下</span>
 </button>
-<audio id="mbA" src="music/musicbox.mp3" preload="none" loop></audio>
+<audio id="mbA" src="music/musicbox.mp3" preload="none"></audio>
+<a class="ostlink" href="https://ratakwol.github.io/qte-demo/prologue-bgm/" target="_blank" rel="noopener">♫ 開場原聲</a>
 <script>
 (function(){const b=document.getElementById('mbox'),a=document.getElementById('mbA'),l=document.getElementById('mbLbl'),
-  pat=document.getElementById('mbP'),gear=document.getElementById('mbGear');let on=false,y=0,fade=null,t0=0;
+  pat=document.getElementById('mbP'),gear=document.getElementById('mbGear');let on=false,y=0,fade=null,t0=0,gap=null;
+  a.addEventListener('ended',()=>{if(!on)return;clearTimeout(gap);gap=setTimeout(()=>{if(on){a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}},2500)});
   function ramp(to,done){clearInterval(fade);fade=setInterval(()=>{const v=a.volume+(to>a.volume?.08:-.08);
     if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){a.volume=to;clearInterval(fade);done&&done()}else a.volume=Math.max(0,Math.min(1,v))},40)}
   function loop(t){if(!on)return;const dt=t0?(t-t0)/1000:0;t0=t;y=(y+dt*10)%16;
     pat.setAttribute('patternTransform','translate(0 '+y.toFixed(2)+')');gear.setAttribute('transform','rotate('+(y*22.5)+' 47 47)');requestAnimationFrame(loop)}
   b.addEventListener('click',e=>{e.stopPropagation();on=!on;b.classList.toggle('on',on);
     if(on){a.volume=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});ramp(.85);l.textContent='♪ 播放中';t0=0;requestAnimationFrame(loop)}
-    else{ramp(0,()=>a.pause());l.textContent='♪ 按一下'}});
+    else{clearTimeout(gap);ramp(0,()=>a.pause());l.textContent='♪ 按一下'}});
 })();
 </script>
 </body>
