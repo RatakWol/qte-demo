@@ -168,10 +168,8 @@ const $=id=>document.getElementById(id), list=$('list');
 const XF_DEFAULT=0;
 const decks=[new Audio(),new Audio()];decks.forEach(a=>{a.preload='auto'});
 let ctx=null,gains=[null,null];
-function initAudio(){ if(ctx) return; try{
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  decks.forEach((a,k)=>{const src=ctx.createMediaElementSource(a);const g=ctx.createGain();src.connect(g).connect(ctx.destination);gains[k]=g});
-}catch(e){ctx=null} }
+// 不走 WebAudio：手機切到背景時 AudioContext 會被暫停，接在上面的音樂就會變成無聲
+function initAudio(){}
 function setGain(k,v,t){ if(gains[k]){const g=gains[k].gain,now=ctx.currentTime;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(v,now+(t||0.02))} else decks[k].volume=v }
 let cur=0, idx=-1, cont=true, loop=false, fading=false, ok=TRACKS.map(()=>null);
 const A=()=>decks[cur];
@@ -246,7 +244,8 @@ setInterval(()=>{
   if(a.paused||fading)return;
   const xf=TRACKS[idx].xf??XF_DEFAULT;
   if(loop){ if(TRACKS[idx].end&&a.currentTime>=e){a.currentTime=s0} return }
-  if(cont&&!TRACKS[idx].gap&&isFinite(e)&&a.currentTime>=e-xf){const j=nextIdx(idx,1);if(j>=0){crossTo(j);return}}
+  if(cont&&!TRACKS[idx].gap&&xf>0&&isFinite(e)&&a.currentTime>=e-xf){const j=nextIdx(idx,1);if(j>=0){crossTo(j);return}}
+  if(cont&&!TRACKS[idx].gap&&!(xf>0)&&TRACKS[idx].end&&a.currentTime>=e){const j=nextIdx(idx,1);if(j>=0){play(j);return}}
   if(TRACKS[idx].end&&a.currentTime>=e){a.pause()}
 },100);
 sk.addEventListener('input',()=>{seeking=true;const a=A(),s0=st(idx),len=en(idx,a)-s0;if(isFinite(len))$('cur').textContent=fmt(sk.value/1000*len)});
