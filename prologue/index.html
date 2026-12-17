@@ -106,6 +106,14 @@
   .pc-b.port .addr{left:0;right:36%;bottom:8%}
   .pc-b.port .ft{grid-column:1}
   .pc-hint{font-size:11px;opacity:.55;letter-spacing:.1em}
+  .mbox{position:fixed;right:14px;bottom:14px;z-index:60;width:84px;padding:0;border:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mbox svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 6px 10px #0009);transition:transform .25s}
+  .mbox:hover svg{transform:translateY(-2px)}
+  .mbox .glow{opacity:0;transition:opacity .5s}
+  .mbox.on .glow{opacity:1}
+  .mbox .lbl{display:block;text-align:center;font-size:10px;letter-spacing:.12em;color:#e8d6a6;opacity:.65;margin-top:3px;font-family:inherit}
+  .mbox.on .lbl{opacity:.9}
+  @media (max-width:600px){.mbox{width:64px;right:8px;bottom:8px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/lxgwwenkaitc-regular.css">
 </head>
@@ -315,6 +323,47 @@ let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{pa
 stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){e.preventDefault();go(dx<0?1:-1)}sx=null});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
 build();
+</script>
+<button class="mbox" id="mbox" aria-label="八音盒">
+  <svg viewBox="0 0 120 96">
+    <defs>
+      <linearGradient id="mbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9a8"/><stop offset=".5" stop-color="#d1a845"/><stop offset="1" stop-color="#8c6a1f"/></linearGradient>
+      <pattern id="mbP" width="6" height="16" patternUnits="userSpaceOnUse"><rect width="6" height="16" fill="url(#mbG)"/><circle cx="1.5" cy="4" r=".8" fill="#6b4f14"/><circle cx="4" cy="10" r=".8" fill="#6b4f14"/></pattern>
+      <radialGradient id="mbW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse class="glow" cx="60" cy="50" rx="62" ry="46" fill="url(#mbW)"/>
+    <path d="M10 64 L22 56 H112 L104 64Z" fill="#1d1d22"/>
+    <rect x="10" y="64" width="94" height="22" rx="2" fill="#111114"/>
+    <rect x="34" y="70" width="46" height="11" rx="1" fill="url(#mbG)"/>
+    <text x="57" y="78" text-anchor="middle" font-size="6" font-weight="700" fill="#4a3410" letter-spacing=".6">STARLIGHT</text>
+    <g>
+      <rect x="28" y="38" width="14" height="18" rx="2" fill="url(#mbG)"/>
+      <circle cx="35" cy="40" r="5" fill="url(#mbG)" stroke="#8c6a1f" stroke-width=".6"/>
+      <circle id="mbGear" cx="47" cy="47" r="6" fill="none" stroke="url(#mbG)" stroke-width="2.4" stroke-dasharray="1.8 1.4"/>
+      <rect x="52" y="38" width="40" height="13" rx="4" fill="url(#mbP)" id="mbCyl"/>
+      <rect x="52" y="38" width="40" height="13" rx="4" fill="none" stroke="#7a5b17" stroke-width=".6"/>
+      <path d="M55 52v6M58 52v6M61 52v6M64 52v6M67 52v6M70 52v6M73 52v6M76 52v6M79 52v6M82 52v6M85 52v6" stroke="#b8bdc5" stroke-width="1.2"/>
+      <rect x="28" y="56" width="68" height="4" rx="1" fill="url(#mbG)"/>
+    </g>
+    <path d="M10 26 L24 16 H114 L104 26Z" fill="#ffffff" fill-opacity=".10" stroke="#ffffff" stroke-opacity=".45" stroke-width=".8"/>
+    <path d="M10 26 H104 V64 H10Z" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".5" stroke-width=".8"/>
+    <path d="M104 26 L114 16 V56 L104 64Z" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".4" stroke-width=".8"/>
+    <path d="M16 30 L26 60 M20 30 L24 42" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+  </svg>
+  <span class="lbl" id="mbLbl">♪ 按一下</span>
+</button>
+<audio id="mbA" src="music/musicbox.mp3" preload="none" loop></audio>
+<script>
+(function(){const b=document.getElementById('mbox'),a=document.getElementById('mbA'),l=document.getElementById('mbLbl'),
+  pat=document.getElementById('mbP'),gear=document.getElementById('mbGear');let on=false,y=0,fade=null,t0=0;
+  function ramp(to,done){clearInterval(fade);fade=setInterval(()=>{const v=a.volume+(to>a.volume?.08:-.08);
+    if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){a.volume=to;clearInterval(fade);done&&done()}else a.volume=Math.max(0,Math.min(1,v))},40)}
+  function loop(t){if(!on)return;const dt=t0?(t-t0)/1000:0;t0=t;y=(y+dt*10)%16;
+    pat.setAttribute('patternTransform','translate(0 '+y.toFixed(2)+')');gear.setAttribute('transform','rotate('+(y*22.5)+' 47 47)');requestAnimationFrame(loop)}
+  b.addEventListener('click',e=>{e.stopPropagation();on=!on;b.classList.toggle('on',on);
+    if(on){a.volume=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});ramp(.85);l.textContent='♪ 播放中';t0=0;requestAnimationFrame(loop)}
+    else{ramp(0,()=>a.pause());l.textContent='♪ 按一下'}});
+})();
 </script>
 </body>
 </html>
